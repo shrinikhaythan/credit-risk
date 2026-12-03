@@ -114,14 +114,24 @@ def run_model_and_recommender(features):
 ```
 
 You do not need to expose probabilities to the frontend.
+to run, first enalble the .venv from root , then go to backend install req , some matplotlib error may come ,so install tht separately  then :  
 
 ## 4. Start the server
+to start the backend : port is 5000
 
 From the project root:
 
 ```bash
-python backend/app.py
+python3 -m backend.app         
 ```
+to start the frontend : 
+
+From the project root in another terminal :
+
+```bash
+python3 -m http.server 5500 --directory frontend       
+```
+
 
 Open:
 
