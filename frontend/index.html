@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="brand">Credit Risk Advisor</div>
+        
+    </div>
+    <div class="status" id="apiStatus">Checking API...</div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <span class="eyebrow">CREDIT ASSESSMENT</span>
+            <h1>Understand your credit profile.</h1>
+            <p>
+                Enter the applicant details below
+            </p>
+        </div>
+    </section>
+
+    <form id="creditForm" class="form-card">
+        <div class="section-heading">
+            <div>
+                <h2>Applicant details</h2>
+                
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="field">
+                <label for="checking_status"> Balance of Checking Account (in DM) (-1 if no checking account)</label>
+                <input id="checking_status" name="checking_status" type="number" min="-1" required >
+            </div>
+
+            <div class="field">
+                <label for="duration">Duration (months)</label>
+                <input id="duration" name="duration" type="number" min="1" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="credit_history">Credit History</label>
+                <select id="credit_history" name="credit_history" required>
+                    <option value="">Select...</option>
+                    <option>critical/other existing credit</option>
+                    <option>delayed previously</option>
+                    <option>existing paid</option>
+                    <option>all paid</option>
+                    <option>no credits/all paid</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="purpose">Loan purpose</label>
+                <select id="purpose" name="purpose" required>
+                    <option value="">Select...</option>
+                    <option>radio/tv</option>
+                    <option>education</option>
+                    <option>furniture/equipment</option>
+                    <option>new car</option>
+                    <option>used car</option>
+                    <option>business</option>
+                    <option>domestic appliance</option>
+                    <option>repairs</option>
+                    <option>other</option>
+                    <option>retraining</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="credit_amount">Credit amount (in DM)</label>
+                <input id="credit_amount" name="credit_amount" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="savings_status"> Balance in savings account (in DM) ( Enter -1 if no savings account)</label>
+                <input id="savings_status" name="savings_status" type="number" min="-1" required>
+                    
+            </div>
+
+            <div class="field">
+                <label for="employment"> years of employment (Enter 0 if currently  unemployed) </label>
+                <input id="employment" name="employment" type="number" min="0" required>
+                    
+            </div>
+
+            <div class="field">
+                <label for="installment_commitment">Percentage of installment commitment calculated by the bank  </label>
+                <input id="installment_commitment" name="installment_commitment" type="number" min="0" required > 
+
+                
+            </div>
+
+            <div class="field">
+                <label for="personal_status">Personal status</label>
+                <select id="personal_status" name="personal_status" required>
+                    <option value="">Select...</option>
+                    <option value="male single">male single</option>
+                    <option value="female div/dep/mar">female divorced/dependent/married</option>
+                    <option value="male div/sep">male divorced/separated</option>
+                    <option value="male mar/wid">male married/widow</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="other_parties">Other payement plans </label>
+                <select id="other_parties" name="other_parties" required>
+                    <option value="">Select...</option>
+                    <option>none</option>
+                    <option>guarantor</option>
+                    <option>co applicant</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="residence_since">Residence since (years)</label>
+                <input id="residence_since" name="residence_since" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="property_magnitude">type of property owned </label>
+                <select id="property_magnitude" name="property_magnitude" required>
+                    <option value="">Select...</option>
+                    <option>real estate</option>
+                    <option>life insurance</option>
+                    <option>car</option>
+                    <option>no known property</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="18" step="1" required>
+            </div>
+
+            <div class="field">
+                <label for="other_payment_plans">Other payment plans</label>
+                <select id="other_payment_plans" name="other_payment_plans" required>
+                    <option value="">Select...</option>
+                    <option>none</option>
+                    <option>bank</option>
+                    <option>stores</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="housing">Housing</label>
+                <select id="housing" name="housing" required>
+                    <option value="">Select...</option>
+                    <option>own</option>
+                    <option>rent</option>
+                    <option>for free</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="existing_credits">Existing credits</label>
+                <input id="existing_credits" name="existing_credits" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="job">Job</label>
+                <select id="job" name="job" required>
+                    <option value="">Select...</option>
+                    <option>unemp/unskilled non res</option>
+                    <option>unskilled resident</option>
+                    <option>skilled</option>
+                    <option>high qualif/self emp/mgmt</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="num_dependents">Number of dependents</label>
+                <input id="num_dependents" name="num_dependents" type="number" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="own_telephone">Own telephone</label>
+                <select id="own_telephone" name="own_telephone" required>
+                    <option value="">Select...</option>
+                    <option>none</option>
+                    <option>yes</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="foreign_worker">Foreign worker</label>
+                <select id="foreign_worker" name="foreign_worker" required>
+                    <option value="">Select...</option>
+                    <option>no</option>
+                    <option>yes</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            
+            <button type="submit" id="submitBtn">
+                <span id="submitText">Analyze profile</span>
+                <span id="spinner" class="spinner hidden"></span>
+            </button>
+        </div>
+    </form>
+
+    <section id="errorBox" class="error-box hidden"></section>
+
+    <section id="results" class="results hidden">
+        <div class="result-header">
+            <div>
+                <div class="decision-card" id="decisionCard">
+                    <h2 id="decisionText"></h2>
+                </div>
+            </div>
+            <div>
+                <span class="eyebrow">MODEL EXPLANATION</span>
+                <h2>What influenced the result?</h2>
+                <p>The explanations below are generated from the project's reason taxonomy.</p>
+            </div>
+        </div>
+
+        <div id="explanations" class="cards"></div>
+
+        <div class="result-header action-heading">
+            <div>
+                <span class="eyebrow">RECOMMENDED ACTIONS</span>
+                <h2>What you can do next</h2>
+                <p>Immediate, practical actions derived from the influential factors.</p>
+            </div>
+        </div>
+
+        <div id="recommendations" class="action-list"></div>
+
+        <div id="interactionSection" class="interaction-section hidden">
+            <div class="result-header action-heading">
+                <div>
+                    <span class="eyebrow">FEATURE INTERACTIONS</span>
+                    <h2>Combined factors</h2>
+                </div>
+            </div>
+            <div id="interactions" class="action-list"></div>
+        </div>
+
+        <section id="shapSection" class="hidden">
+    <h2>Feature Contribution Analysis</h2>
+
+    <p>
+        This graph shows how each feature contributes
+        towards or away from the acceptance prediction.
+    </p>
+
+    <img
+        id="shapPlot"
+        src=""
+        alt="SHAP feature contribution visualization"
+    >
+</section>
+    
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
